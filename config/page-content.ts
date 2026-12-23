@@ -124,7 +124,21 @@ export type PageContent = {
       readonly body: string;
       readonly bullets: readonly string[];
       readonly featured?: boolean;
+      /** One line naming who the tier is for, shown under the price. */
+      readonly fit?: string;
     }[];
+    /** "After it's live" choice, shown under the build tiers. */
+    readonly upkeep?: {
+      readonly heading: string;
+      readonly intro: string;
+      readonly options: readonly {
+        readonly name: string;
+        readonly price: string;
+        readonly unit: string;
+        readonly body: string;
+        readonly bullets: readonly string[];
+      }[];
+    };
     readonly footnote: string;
   };
 };

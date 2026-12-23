@@ -142,21 +142,24 @@ export const businessContent = {
   //
   // $1,500 sits at the accessible end of that band on purpose. The door-knock
   // list is owner-operated shops in Dearborn, Inkster, Westland and Taylor —
-  // a number that ends the conversation at the counter is worth nothing, and
-  // "starting at" leaves room to quote higher for booking or e-commerce.
-  // $75/mo is mid-band and a clean figure to say out loud.
+  // a number that ends the conversation at the counter is worth nothing.
+  // The Booking Site tier ($2,500, $125/mo care) is the photographer-template
+  // sale: booking, payments and client galleries replace HoneyBook + Pixieset.
+  // Hosting: Care Plan clients run on Dustin's Vercel team; no-plan clients
+  // get a Vercel account in their own name and pay it directly.
   pricing: {
     heading: "What it costs",
     intro:
-      "One fixed price for the build, one flat fee to keep it running. You'll know the number before I start.",
+      "Pick the kind of site you need, then decide how you want it looked after. You get one fixed number before I start.",
     tiers: [
       {
-        name: "Website",
+        name: "Starter Site",
         price: "$1,500",
-        unit: "starting, one time",
-        body: "A complete site built around your business: the pages you need, your photos, your hours, and a clear way for customers to reach you. Fixed price agreed up front.",
+        unit: "one time",
+        fit: "For shops, trades, restaurants and services that need customers to find them and call.",
+        body: "A complete site built around your business: the pages you need, your photos, your hours, and a clear way for customers to reach you.",
         bullets: [
-          "Designed and built from scratch — no template",
+          "Up to 5 pages, designed for your business",
           "Works properly on phones",
           "Click-to-call, directions, and contact form",
           "Your domain, set up and pointed",
@@ -165,21 +168,65 @@ export const businessContent = {
         featured: true,
       },
       {
-        name: "Care Plan",
-        price: "$75",
-        unit: "per month",
-        body: "Hosting, security, backups, domain and email, and content changes. Optional, cancel anytime — you own the site either way.",
+        name: "Booking Site",
+        price: "$2,500",
+        unit: "one time",
+        fit: "For businesses that book appointments or take deposits: photographers, salons, trainers, tutors.",
+        body: "Everything in the Starter Site, plus the tools that take bookings and payments while you're busy working.",
         bullets: [
-          "Hosting and security handled",
-          "Backups running automatically",
-          "Domain and email managed",
-          "Content updates when you need them",
-          "One person to call, not a help desk",
+          "Everything in the Starter Site",
+          "Online booking and inquiry form",
+          "Deposits and invoices paid by card",
+          "Client logins (galleries, files, contracts)",
+          "An admin page you run it from",
+        ],
+      },
+      {
+        name: "Custom",
+        price: "Quoted",
+        unit: "fixed price",
+        fit: "For online stores, member areas, or anything the other two don't cover.",
+        body: "Tell me what it needs to do and I'll give you one fixed price before any work starts.",
+        bullets: [
+          "Online store or e-commerce",
+          "Member or customer portals",
+          "Connecting to software you already use",
+          "Moving an old site over",
         ],
       },
     ],
+    upkeep: {
+      heading: "After it's live: pick one",
+      intro: "You own your domain and your content either way.",
+      options: [
+        {
+          name: "Care Plan",
+          price: "$75",
+          unit: "per month · $125 for Booking Sites",
+          body: "Hosting is included: your site runs on my hosting account, and I keep it fast, secure and up to date. Month to month, cancel anytime.",
+          bullets: [
+            "Hosting included, nothing else to pay for",
+            "Security updates and automatic backups",
+            "Domain and email managed",
+            "Content changes when you need them",
+            "One person to call, not a help desk",
+          ],
+        },
+        {
+          name: "No plan",
+          price: "$0",
+          unit: "per month to me",
+          body: "I set the site up on a hosting account in your name and hand you the keys. You pay the host directly and handle updates yourself, or call me and I'll quote each change.",
+          bullets: [
+            "Hosting account in your name, billed to you",
+            "Hosting usually runs about $20/mo, paid to the host",
+            "Changes quoted per job",
+          ],
+        },
+      ],
+    },
     footnote:
-      "Bigger jobs — online booking, e-commerce, client logins — are quoted separately, still at a fixed price.",
+      "Not sure which fits? Tell me what you need and I'll tell you which tier, and the exact price, before you commit to anything.",
   },
 
   // ── About ─────────────────────────────────────────────────────────────────
@@ -204,7 +251,7 @@ export const businessContent = {
     items: [
       {
         q: "How much does a website cost?",
-        a: "See the pricing above — a build starts at a fixed price, and the care plan is a flat monthly fee. The final number depends on how many pages you need and whether you want extras like online booking or payments. You'll get one clear number before I start, and it doesn't move.",
+        a: "A Starter Site is $1,500 and a Booking Site (online booking, payments, client logins) is $2,500, both one-time. After that, the Care Plan is $75 a month ($125 for Booking Sites) with hosting included, or you can skip it and pay a host directly. You'll get one clear number before I start, and it doesn't move.",
       },
       {
         q: "I get all my work by word of mouth. Why do I need a website?",
@@ -228,7 +275,7 @@ export const businessContent = {
       },
       {
         q: "How do I know you'll still be around in a year?",
-        a: "Fair question, and here's the honest answer: you don't, so I build it so it doesn't matter. The domain and the site are on your accounts, not mine. It's built on standard tools any web developer can pick up — no proprietary system that only I can touch. The care plan is month to month with no contract. If I vanished tomorrow you'd still own everything and could hand it to anyone.",
+        a: "Fair question, and here's the honest answer: you don't, so I build it so it doesn't matter. Your domain is always in your name. On the Care Plan the site runs on my hosting; if you ever leave, I move it to an account in your name. It's built on standard tools any web developer can pick up — no proprietary system that only I can touch. The Care Plan is month to month with no contract. If I vanished tomorrow you'd still own everything and could hand it to anyone.",
       },
       {
         q: "What if I don't have any photos?",

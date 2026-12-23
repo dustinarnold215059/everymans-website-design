@@ -26,7 +26,7 @@ export function Pricing({ content }: { content: PageContent }) {
         </div>
       </Reveal>
 
-      <div className="mt-[38px] grid gap-5 md:grid-cols-2">
+      <div className={`mt-[38px] grid gap-5 ${pricing.tiers.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {pricing.tiers.map((tier, i) => (
           <Reveal key={tier.name} delay={i * 80} className="h-full">
             <article
@@ -45,6 +45,10 @@ export function Pricing({ content }: { content: PageContent }) {
                 <span className="text-[14px] font-semibold text-faint">{tier.unit}</span>
               </p>
 
+              {tier.fit ? (
+                <p className="mt-3 text-[13.5px] font-semibold leading-[1.5] text-fg">{tier.fit}</p>
+              ) : null}
+
               <p className="mt-4 flex-1 text-[14.5px] leading-[1.6] text-muted">{tier.body}</p>
 
               <div className="mt-[18px] flex flex-col gap-[9px] border-t border-line-faint pt-[18px]">
@@ -61,6 +65,45 @@ export function Pricing({ content }: { content: PageContent }) {
           </Reveal>
         ))}
       </div>
+
+      {pricing.upkeep ? (
+        <div className="mt-12">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h3 className="font-display text-[clamp(24px,4vw,30px)] font-medium leading-[1.1] tracking-[-0.015em]">
+                {pricing.upkeep.heading}
+              </h3>
+              <p className="max-w-[26em] text-[14.5px] leading-[1.55] text-muted">{pricing.upkeep.intro}</p>
+            </div>
+          </Reveal>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {pricing.upkeep.options.map((opt, i) => (
+              <Reveal key={opt.name} delay={i * 80} className="h-full">
+                <article className="flex h-full flex-col rounded-[18px] border border-line bg-surface px-[26px] pb-7 pt-[26px]">
+                  <h4 className="text-[18px] font-extrabold tracking-[-0.01em]">{opt.name}</h4>
+                  <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-display text-[clamp(28px,5vw,36px)] font-medium leading-none tracking-[-0.02em] text-ink">
+                      {opt.price}
+                    </span>
+                    <span className="text-[14px] font-semibold text-faint">{opt.unit}</span>
+                  </p>
+                  <p className="mt-4 text-[14.5px] leading-[1.6] text-muted">{opt.body}</p>
+                  <div className="mt-[18px] flex flex-col gap-[9px] border-t border-line-faint pt-[18px]">
+                    {opt.bullets.map((b) => (
+                      <span key={b} className="flex gap-[9px] text-[13.5px] font-semibold text-fg">
+                        <span className="text-accent" aria-hidden>
+                          →
+                        </span>
+                        {b}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <Reveal delay={160}>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-[18px] border border-line bg-surface px-[26px] py-6">
